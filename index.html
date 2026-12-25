@@ -2,12 +2,12 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<title>الأردن الحي</title>
-<meta name="claude:search" content="An interactive bilingual (Arabic and English) nature atlas of Jordan. Visitors tap 13 places on a map to see the animals and plants living there, open photo cards with full biological classification and traits, view recorded sightings, and take a short quiz. Covers the national symbols, wildlife, plants and Red Sea reef life. الأردن الحي، خريطة حيوانات ونباتات الأردن.">
+<title>الحياة البرية في الأردن</title>
+<meta name="claude:search" content="An interactive bilingual (Arabic and English) nature atlas of Jordan. Visitors tap 13 places on a map to see the animals and plants living there, open photo cards with full biological classification and traits, view recorded sightings, and take a short quiz. Covers the national symbols, wildlife, plants and Red Sea reef life. الحياة البرية في الأردن، خريطة حيوانات ونباتات الأردن.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta property="og:title" content="الأردن الحي">
+<meta property="og:title" content="الحياة البرية في الأردن">
 <meta property="og:description" content="خريطة تفاعلية لحيوانات الأردن ونباتاته">
-<meta property="og:image" content="https://hashemmanaf.github.io/living-jordan/photos/place-petra.jpg">
+<meta property="og:image" content="https://jordans-wildlife.github.io/photos/place-petra.jpg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
 <style>
 :root{color-scheme:light;--iris:#2b1335;--iris2:#432052;--sand:#f7d8c8;--paper:#fff7f3;--ink:#29112f;--soft:#6a4a68;--rose:#d92c52;--pink:#ff9fae;--place:#b8475a;--h:Alexandria,"Segoe UI",Tahoma,sans-serif}
@@ -53,14 +53,14 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 .flock path:nth-child(2n){animation-delay:-.3s}.flock path:nth-child(3n){animation-delay:-.5s}
 @keyframes fly{to{transform:translate(calc(100vw + 340px),-60px)}}@keyframes flap{to{transform:scaleY(.35)}}
 </style>
-<nav class="bar"><b data-en="Living Jordan">الأردن الحي</b>
+<nav class="bar"><b data-en="Jordan’s Wildlife">الحياة البرية في الأردن</b>
 <a href="#map" data-en="Map">الخريطة</a><a href="#symbols" data-en="National symbols">الرموز الوطنية</a><a href="#library" data-en="All species">كل الكائنات</a><a href="#quiz" data-en="Quiz">اختبار</a><a href="#share" data-en="Share">مشاركة</a>
 <button id="lang" type="button" lang="en">English</button></nav>
 
 <header class="hero">
 <div><div class="sl" style="background-image:url(photos/retama-1.jpg)"></div><div class="sl" style="background-image:url(photos/place-petra.jpg);animation-delay:7s"></div><div class="sl" style="background-image:url(photos/place-azraq.jpg);animation-delay:14s"></div><div class="sl" style="background-image:url(photos/place-dana.jpg);animation-delay:21s"></div></div>
 <svg class="flock" viewBox="0 0 150 80" aria-hidden="true"><path d="M10 40q10-14 18 0q8-14 18 0"/><path d="M52 22q9-12 16 0q7-12 16 0"/><path d="M60 58q9-12 16 0q7-12 16 0"/><path d="M98 36q8-11 14 0q6-11 14 0"/><path d="M106 68q7-10 12 0q5-10 12 0"/></svg>
-<div class="tx"><h1 data-en="Living Jordan">الأردن الحي</h1>
+<div class="tx"><h1 data-en="Jordan’s Wildlife">الحياة البرية في الأردن</h1>
 <p data-en="Tap a place on the map to meet the animals and plants that live there: what they look like, how they survive, and which family they belong to.">انقر على أي مكان في الخريطة لتتعرف على الحيوانات والنباتات التي تعيش فيه: شكلها، وكيف تتأقلم، وإلى أي عائلة تنتمي.</p>
 <a class="go" href="#map" data-en="Open the map">افتح الخريطة</a></div>
 </header>
@@ -285,7 +285,7 @@ function quiz(){
 
 function credits(){$('cr').innerHTML=Object.entries(C).map(([k,c])=>{const p=k.startsWith('place-'),n=p?t(P[k.slice(6)].n):nm(S[k.replace(/-\d$/,'')]);return`<li>${n}: <a href="${c.u}"><bdi>${c.a.replace(/[<>&]/g,'')}</bdi></a> <bdi dir="ltr">(${c.l})</bdi></li>`}).join('')}
 const fixed=[...document.querySelectorAll('[data-en]')].map(e=>[e,e.textContent,e.dataset.en]);
-function all(){const d=document.documentElement;d.lang=L?'en':'ar';d.dir=L?'ltr':'rtl';document.title=L?'Living Jordan':'الأردن الحي';fixed.forEach(f=>f[0].textContent=f[1+L]);$('lang').textContent=L?'العربية':'English';$('lang').lang=L?'ar':'en';$('big').setAttribute('aria-label',L?'Map of Jordan':'خريطة الأردن');$('cl').setAttribute('aria-label',L?'Close':'إغلاق');mch();go(place);sym();tools();lib();quiz();credits();if(cur)card()}
+function all(){const d=document.documentElement;d.lang=L?'en':'ar';d.dir=L?'ltr':'rtl';document.title=L?'Jordan’s Wildlife':'الحياة البرية في الأردن';fixed.forEach(f=>f[0].textContent=f[1+L]);$('lang').textContent=L?'العربية':'English';$('lang').lang=L?'ar':'en';$('big').setAttribute('aria-label',L?'Map of Jordan':'خريطة الأردن');$('cl').setAttribute('aria-label',L?'Close':'إغلاق');mch();go(place);sym();tools();lib();quiz();credits();if(cur)card()}
 $('lang').onclick=()=>{L=1-L;try{localStorage.setItem('lang',L?'en':'ar')}catch(e){}all()};
 mix();all();route();
 }
